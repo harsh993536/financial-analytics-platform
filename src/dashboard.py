@@ -1,4 +1,4 @@
-
+import os
 import sys
 from pathlib import Path
 
@@ -23,69 +23,234 @@ from src.analytics import (
 # =========================================================
 
 st.set_page_config(
-    page_title="Financial Analytics Platform",
-    page_icon="📊",
-    layout="wide"
+    page_title="FinAnalytics — Financial Analytics Platform",
+    page_icon="📈",
+    layout="wide",
+    initial_sidebar_state="auto"
 )
 
-API_URL = "http://127.0.0.1:8000"
-
+API_URL = os.getenv(
+    "API_URL",
+    "http://127.0.0.1:8000"
+).rstrip("/")
 
 
 # =========================================================
-# PREMIUM FINTECH UI
+# PREMIUM FINTECH UI & DESIGN SYSTEM
 # =========================================================
 
 st.markdown("""
 <style>
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
-/* Main background */
+:root {
+    --bg-navy: #060b16;
+    --bg-surface: #0b1324;
+    --bg-card: rgba(15, 26, 46, 0.72);
+    --border-subtle: rgba(56, 189, 248, 0.16);
+    --border-glow: rgba(56, 189, 248, 0.45);
+    --electric-blue: #2563eb;
+    --cyan-accent: #06b6d4;
+    --sky-glow: #38bdf8;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+}
 
+/* Animated gradient background + subtle glowing particles */
 .stApp {
-    background: radial-gradient(
-        ellipse at top right,
-        #14263d 0%,
-        #0a1220 45%,
-        #080e1c 100%
-    );
-    color: #f1f5f9;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
+        linear-gradient(135deg, #050914 0%, #0a1224 50%, #070d1a 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 18s ease infinite;
+    color: var(--text-primary);
     font-family: 'Inter', sans-serif;
 }
 
-.block-container {
-    max-width: 1600px;
-    padding: 3rem 2.5rem;
+.stApp::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(rgba(56, 189, 248, 0.18) 1px, transparent 1px),
+        radial-gradient(rgba(37, 99, 235, 0.14) 1px, transparent 1px);
+    background-size: 64px 64px, 96px 96px;
+    background-position: 0 0, 32px 32px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+    animation: particleFloat 24s linear infinite;
 }
 
-/* Header */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes particleFloat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+    100% { transform: translateY(0px); }
+}
+
+.block-container {
+    max-width: 1480px;
+    padding: 1.5rem 2.25rem 3rem;
+    position: relative;
+    z-index: 1;
+}
 
 [data-testid="stHeader"] {
     background: transparent;
 }
 
-h1 {
-    color: #f1f5f9 !important;
-    font-size: 2.8rem !important;
-    font-weight: 800 !important;
-    letter-spacing: -1.5px;
-}
-
-h2, h3 {
-    color: #e2e8f0 !important;
+h1, h2, h3 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: var(--text-primary) !important;
     font-weight: 700 !important;
 }
 
-/* Premium sidebar */
+h1 {
+    font-size: 2.5rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em;
+}
 
+/* FinAnalytics Top Navbar */
+.fa-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.4rem;
+    background: rgba(11, 19, 36, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.fa-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #f8fafc;
+}
+
+.fa-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    font-weight: 800;
+    font-size: 1rem;
+    box-shadow: 0 0 18px rgba(6, 182, 212, 0.4);
+}
+
+.fa-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    color: #7dd3fc;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.fa-pill:hover {
+    background: rgba(37, 99, 235, 0.24);
+    border-color: rgba(56, 189, 248, 0.6);
+    transform: translateY(-1px);
+}
+
+.fa-hero-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin: 1rem 0 1.15rem;
+    background: linear-gradient(135deg, #ffffff 0%, #bae6fd 55%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.fa-hero-sub {
+    color: #94a3b8;
+    font-size: 1.06rem;
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 1.75rem;
+}
+
+/* Glassmorphism Feature & Auth Cards */
+.fa-glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    height: 100%;
+}
+
+.fa-glass-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-glow);
+    box-shadow: 0 14px 36px rgba(6, 182, 212, 0.18);
+}
+
+.fa-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(6, 182, 212, 0.2));
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #38bdf8;
+    font-size: 1.25rem;
+    margin-bottom: 0.85rem;
+}
+
+.fa-card-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 0.4rem;
+}
+
+.fa-card-desc {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    line-height: 1.55;
+}
+
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background: linear-gradient(
-        180deg,
-        #111f35,
-        #080f1e
-    );
-    border-right: 1px solid #25364e;
+    background: linear-gradient(180deg, #0b1426 0%, #060b16 100%);
+    border-right: 1px solid rgba(56, 189, 248, 0.14);
 }
 
 [data-testid="stSidebar"] h2,
@@ -93,157 +258,160 @@ h2, h3 {
     color: #38bdf8 !important;
 }
 
-/* KPI cards */
-
+/* KPI Metric Cards */
 [data-testid="stMetric"] {
-    background: linear-gradient(
-        135deg,
-        #172a42,
-        #101b2e
-    );
-
-    border: 1px solid #294461;
+    background: linear-gradient(135deg, rgba(23, 42, 66, 0.85), rgba(13, 24, 42, 0.92));
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.2);
     border-radius: 18px;
-    padding: 24px;
-    min-height: 160px;
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.25);
-
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        border-color 0.25s ease;
+    padding: 22px;
+    min-height: 150px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 [data-testid="stMetric"]:hover {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
     border-color: #38bdf8;
-
-    box-shadow:
-        0 10px 30px rgba(56,189,248,0.15);
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.18);
 }
 
 [data-testid="stMetricValue"] {
     color: #f1f5f9 !important;
-    font-size: 30px !important;
+    font-size: 28px !important;
     font-weight: 700;
 }
 
 [data-testid="stMetricLabel"] p {
     color: #94a3b8 !important;
-    font-size: 14px;
+    font-size: 13.5px;
 }
 
 /* Chart containers */
-
 [data-testid="stPlotlyChart"] {
-    background: #111e32;
-    border: 1px solid #253d59;
+    background: rgba(13, 24, 42, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.18);
     border-radius: 18px;
-    padding: 18px;
+    padding: 16px;
     margin-bottom: 20px;
-
-    box-shadow:
-        0 8px 25px rgba(0,0,0,0.15);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
 }
 
-/* Modern buttons */
-
+/* Modern Buttons */
 .stButton button,
 .stFormSubmitButton button,
 .stDownloadButton button {
-
-    background: linear-gradient(
-        135deg,
-        #2563eb,
-        #0891b2
-    );
-
-    color: white;
-    border: 1px solid transparent;
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+    color: #ffffff;
+    border: 1px solid rgba(125, 211, 252, 0.25);
     border-radius: 12px;
     font-weight: 600;
     padding: 0.6rem 1.2rem;
-
-    transition: all 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .stButton button:hover,
-.stFormSubmitButton button:hover {
-
+.stFormSubmitButton button:hover,
+.stDownloadButton button:hover {
     transform: translateY(-2px);
-    color: white;
+    color: #ffffff;
     border-color: #7dd3fc;
-
-    box-shadow:
-        0 4px 20px rgba(37,99,235,0.35);
+    box-shadow: 0 6px 22px rgba(37, 99, 235, 0.4);
 }
 
-/* Forms */
-
+/* Forms & Glass Auth Container */
 [data-testid="stForm"] {
-    background: #111e32;
-    border: 1px solid #294461;
+    background: rgba(15, 26, 46, 0.78);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(56, 189, 248, 0.24);
     border-radius: 18px;
-    padding: 25px;
+    padding: 24px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
 }
-
-/* Data tables */
 
 [data-testid="stDataFrame"] {
-    border: 1px solid #253d59;
+    border: 1px solid rgba(56, 189, 248, 0.2);
     border-radius: 14px;
     overflow: hidden;
 }
 
-/* Expanders */
-
 [data-testid="stExpander"] {
-    background: #111e32;
+    background: rgba(13, 24, 42, 0.85);
     border-radius: 14px;
 }
 
-/* Divider */
-
 hr {
-    border-color: #25364e !important;
+    border-color: rgba(56, 189, 248, 0.14) !important;
 }
 
-/* Page animation */
-
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 [data-testid="stMetric"],
-[data-testid="stPlotlyChart"] {
-    animation: fadeIn 0.5s ease-out;
+[data-testid="stPlotlyChart"],
+.fa-glass-card {
+    animation: fadeIn 0.45s ease-out;
 }
 
-/* Responsive layout */
+/* Tablet & Mobile Responsive Layouts */
+@media (max-width: 1024px) {
+    .block-container {
+        padding: 1.25rem 1.25rem 2.5rem;
+    }
+}
 
 @media (max-width: 768px) {
-
     .block-container {
-        padding: 1rem;
+        padding: 0.9rem 0.85rem 2rem;
     }
-
     h1 {
-        font-size: 2rem !important;
+        font-size: 1.85rem !important;
     }
-
+    .fa-hero-title {
+        font-size: 2rem;
+        margin: 0.75rem 0 0.85rem;
+    }
+    .fa-hero-sub {
+        font-size: 0.96rem;
+        margin-bottom: 1.25rem;
+    }
+    .fa-glass-card {
+        padding: 1.15rem;
+    }
+    .fa-navbar {
+        flex-direction: column;
+        gap: 0.6rem;
+        align-items: flex-start;
+    }
     [data-testid="stMetric"] {
         padding: 14px;
-        min-height: 120px;
+        min-height: 115px;
+    }
+    [data-testid="stPlotlyChart"] {
+        padding: 10px;
+    }
+}
+
+/* Respect Reduced Motion Accessibility Preferences */
+@media (prefers-reduced-motion: reduce) {
+    .stApp,
+    .stApp::before,
+    [data-testid="stMetric"],
+    [data-testid="stPlotlyChart"],
+    .fa-glass-card,
+    .stButton button,
+    .stFormSubmitButton button,
+    .stDownloadButton button {
+        animation: none !important;
+        transition: none !important;
+    }
+    [data-testid="stMetric"]:hover,
+    .fa-glass-card:hover,
+    .stButton button:hover,
+    .stFormSubmitButton button:hover {
+        transform: none !important;
     }
 }
 
@@ -261,6 +429,9 @@ if "access_token" not in st.session_state:
 if "username" not in st.session_state:
     st.session_state.username = None
 
+if "auth_view" not in st.session_state:
+    st.session_state.auth_view = "landing"
+
 
 # =========================================================
 # AUTHENTICATION HEADERS
@@ -275,126 +446,256 @@ def get_headers():
 
 
 # =========================================================
-# LOGIN AND REGISTRATION PAGE
+# LANDING PAGE & SPLIT-SCREEN AUTHENTICATION
 # =========================================================
 
+def render_top_navbar():
+    nav_left, nav_right = st.columns([3, 2], vertical_alignment="center")
+    with nav_left:
+        st.markdown("""
+        <div class="fa-brand">
+            <span class="fa-brand-badge">FA</span>
+            <span>FinAnalytics</span>
+            <span class="fa-pill">Financial Intelligence</span>
+        </div>
+        """, unsafe_allow_html=True)
+    with nav_right:
+        b1, b2, b3 = st.columns(3)
+        with b1:
+            if st.button("Overview", key="nav_overview", width="stretch"):
+                st.session_state.auth_view = "landing"
+                st.rerun()
+        with b2:
+            if st.button("Sign In", key="nav_signin", width="stretch"):
+                st.session_state.auth_view = "login"
+                st.rerun()
+        with b3:
+            if st.button("Get Started", key="nav_getstarted", width="stretch"):
+                st.session_state.auth_view = "register"
+                st.rerun()
+
+
+def landing_page():
+    render_top_navbar()
+
+    hero_left, hero_right = st.columns([1.15, 1], gap="large", vertical_alignment="center")
+
+    with hero_left:
+        st.markdown("""
+        <div class="fa-pill">Market &amp; Portfolio Analytics</div>
+        <div class="fa-hero-title">Analyze Markets. Simulate Portfolios. Quantify Risk.</div>
+        <div class="fa-hero-sub">
+            FinAnalytics brings together historical market analytics, technical indicators
+            (SMA, EMA, RSI), simulated portfolio tracking, and quantitative risk metrics
+            in one unified dark-mode workspace.
+        </div>
+        """, unsafe_allow_html=True)
+
+        cta1, cta2, _ = st.columns([1, 1, 1.2])
+        with cta1:
+            if st.button("Create Free Account", key="hero_register", width="stretch"):
+                st.session_state.auth_view = "register"
+                st.rerun()
+        with cta2:
+            if st.button("Sign In", key="hero_login", width="stretch"):
+                st.session_state.auth_view = "login"
+                st.rerun()
+
+    with hero_right:
+        # Interactive, animated financial chart using clearly labelled illustrative data
+        days = [f"Day {i}" for i in range(1, 21)]
+        portfolio_idx = [100.0, 102.4, 101.2, 104.5, 107.1, 106.3, 109.8, 112.4, 111.6, 115.2,
+                         118.5, 117.4, 121.0, 124.6, 123.8, 127.5, 130.2, 129.1, 134.4, 138.0]
+        sma_vals = [100.0, 101.2, 101.2, 102.0, 103.0, 104.3, 105.8, 108.0, 109.4, 111.1,
+                    113.5, 115.0, 116.7, 119.3, 121.1, 122.9, 125.4, 127.0, 129.0, 131.8]
+
+        frames = [
+            go.Frame(
+                data=[
+                    go.Scatter(x=days[:k], y=portfolio_idx[:k]),
+                    go.Scatter(x=days[:k], y=sma_vals[:k]),
+                ],
+                name=f"frame_{k}"
+            )
+            for k in range(2, len(days) + 1)
+        ]
+
+        demo_fig = go.Figure(
+            data=[
+                go.Scatter(
+                    x=days,
+                    y=portfolio_idx,
+                    mode="lines+markers",
+                    name="Illustrative Portfolio Index",
+                    line=dict(color="#38bdf8", width=3, shape="spline"),
+                    marker=dict(size=5, color="#7dd3fc"),
+                    fill="tozeroy",
+                    fillcolor="rgba(56, 189, 248, 0.14)",
+                    hovertemplate="%{x}<br>Index: %{y:.1f}<extra></extra>"
+                ),
+                go.Scatter(
+                    x=days,
+                    y=sma_vals,
+                    mode="lines",
+                    name="Illustrative SMA (5)",
+                    line=dict(color="#2563eb", width=2, dash="dot", shape="spline"),
+                    hovertemplate="%{x}<br>SMA(5): %{y:.1f}<extra></extra>"
+                ),
+            ],
+            frames=frames
+        )
+
+        demo_fig.update_layout(
+            title=dict(
+                text="Illustrative Market & Portfolio Trend (Sample Data)",
+                font=dict(size=14, color="#e2e8f0")
+            ),
+            height=360,
+            template="plotly_dark",
+            paper_bgcolor="rgba(11, 19, 36, 0.85)",
+            plot_bgcolor="rgba(11, 19, 36, 0.0)",
+            margin=dict(l=44, r=20, t=56, b=36),
+            xaxis=dict(
+                showgrid=False,
+                tickfont=dict(size=10, color="#94a3b8"),
+                nticks=6
+            ),
+            yaxis=dict(
+                gridcolor="rgba(56, 189, 248, 0.12)",
+                tickfont=dict(size=10, color="#94a3b8"),
+                range=[96, 142]
+            ),
+            legend=dict(orientation="h", y=1.08, x=0, font=dict(size=11, color="#cbd5e1")),
+            hovermode="x unified",
+            updatemenus=[
+                dict(
+                    type="buttons",
+                    showactive=False,
+                    x=1.0,
+                    y=1.16,
+                    xanchor="right",
+                    yanchor="top",
+                    direction="left",
+                    bgcolor="rgba(37, 99, 235, 0.25)",
+                    bordercolor="rgba(56, 189, 248, 0.4)",
+                    font=dict(color="#e2e8f0", size=11),
+                    buttons=[
+                        dict(
+                            label="▶ Animate",
+                            method="animate",
+                            args=[None, dict(frame=dict(duration=90, redraw=False), fromcurrent=True, mode="immediate")]
+                        ),
+                        dict(
+                            label="⏸ Pause",
+                            method="animate",
+                            args=[[None], dict(frame=dict(duration=0, redraw=False), mode="immediate")]
+                        ),
+                    ]
+                )
+            ]
+        )
+        st.plotly_chart(demo_fig, width="stretch")
+
+    st.divider()
+
+    st.subheader("Platform Capabilities")
+    c1, c2, c3, c4 = st.columns(4, gap="medium")
+    features = [
+        ("📈", "Market Analytics", "Interactive candlestick charts with SMA 20, EMA 20, RSI momentum, and volatility tracking."),
+        ("💼", "Simulated Portfolio", "Track holdings, buy prices, market values, unrealized P&L, and export CSV reports."),
+        ("⚖️", "Stock Comparison", "Normalize and compare multi-stock performance side-by-side over custom timeframes."),
+        ("🛡️", "Risk Analytics", "Evaluate portfolio drawdown, daily return distributions, Sharpe-style metrics, and correlation heatmaps.")
+    ]
+    for col, (icon, title, desc) in zip([c1, c2, c3, c4], features):
+        with col:
+            st.markdown(f"""
+            <div class="fa-glass-card">
+                <div class="fa-icon-box">{icon}</div>
+                <div class="fa-card-title">{title}</div>
+                <div class="fa-card-desc">{desc}</div>
+            </div>
+            """, unsafe_allow_html=True)
+
+
 def login_page():
+    render_top_navbar()
 
-    st.title("📊 Financial Analytics Platform")
+    left_col, right_col = st.columns([1.05, 1], gap="large", vertical_alignment="center")
 
-    st.caption(
-        "Stock Market Analytics and Portfolio Management"
-    )
+    with left_col:
+        st.markdown("""
+        <div class="fa-pill">Secure JWT Authentication</div>
+        <div class="fa-hero-title" style="font-size: 2.3rem;">Welcome to FinAnalytics</div>
+        <div class="fa-hero-sub">
+            Sign in to access your personalized market workspace, simulated portfolio,
+            and quantitative risk engine backed by FastAPI and PostgreSQL.
+        </div>
+        <div class="fa-glass-card" style="margin-top: 1rem;">
+            <div class="fa-card-title">Why FinAnalytics?</div>
+            <div class="fa-card-desc">
+                • Real-time technical indicators (SMA, EMA, RSI, Volatility)<br>
+                • Persistent PostgreSQL portfolio &amp; transaction tracking<br>
+                • Multi-stock normalization &amp; correlation heatmaps<br>
+                • One-click CSV report exports
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
-    login_tab, register_tab = st.tabs(
-        ["Login", "Create Account"]
-    )
+    with right_col:
+        default_tab = 1 if st.session_state.auth_view == "register" else 0
+        tab_labels = ["Sign In", "Create Account"]
+        login_tab, register_tab = st.tabs(tab_labels)
 
-    # LOGIN FORM
+        with login_tab:
+            with st.form("login_form"):
+                st.markdown("### Sign In to Your Account")
+                email = st.text_input("Email", placeholder="you@example.com")
+                password = st.text_input("Password", type="password", placeholder="Enter your password")
+                submitted = st.form_submit_button("Sign In", width="stretch")
 
-    with login_tab:
-
-        with st.form("login_form"):
-
-            email = st.text_input("Email")
-
-            password = st.text_input(
-                "Password",
-                type="password"
-            )
-
-            submitted = st.form_submit_button(
-                "Login",
-                use_container_width=True
-            )
-
-        if submitted:
-
-            try:
-
-                response = requests.post(
-                    f"{API_URL}/login",
-                    json={
-                        "email": email,
-                        "password": password
-                    },
-                    timeout=10
-                )
-
-                if response.status_code == 200:
-
-                    result = response.json()
-
-                    st.session_state.access_token = (
-                        result["access_token"]
-                    )
-
-                    st.session_state.username = (
-                        result["username"]
-                    )
-
-                    st.rerun()
-
-                else:
-
-                    st.error("Invalid email or password.")
-
-            except requests.exceptions.RequestException:
-
-                st.error("Backend connection failed.")
-
-    # REGISTRATION FORM
-
-    with register_tab:
-
-        with st.form("register_form"):
-
-            username = st.text_input("Username")
-
-            email = st.text_input("Email Address")
-
-            password = st.text_input(
-                "Create Password",
-                type="password"
-            )
-
-            submitted = st.form_submit_button(
-                "Create Account",
-                use_container_width=True
-            )
-
-        if submitted:
-
-            try:
-
-                response = requests.post(
-                    f"{API_URL}/register",
-                    json={
-                        "username": username,
-                        "email": email,
-                        "password": password
-                    },
-                    timeout=10
-                )
-
-                if response.status_code == 201:
-
-                    st.success(
-                        "Account created! Please login."
-                    )
-
-                else:
-
-                    st.error(
-                        response.json().get(
-                            "detail",
-                            "Registration failed"
+            if submitted:
+                with st.spinner("Authenticating..."):
+                    try:
+                        response = requests.post(
+                            f"{API_URL}/login",
+                            json={"email": email, "password": password},
+                            timeout=10
                         )
-                    )
+                        if response.status_code == 200:
+                            result = response.json()
+                            st.session_state.access_token = result["access_token"]
+                            st.session_state.username = result["username"]
+                            st.rerun()
+                        else:
+                            st.error("Invalid email or password.")
+                    except requests.exceptions.RequestException:
+                        st.error("Backend connection failed. Please ensure the API server is running.")
 
-            except requests.exceptions.RequestException:
+        with register_tab:
+            with st.form("register_form"):
+                st.markdown("### Create Your FinAnalytics Account")
+                username = st.text_input("Username", placeholder="Choose a username")
+                email = st.text_input("Email Address", placeholder="you@example.com")
+                password = st.text_input("Create Password", type="password", placeholder="Create a strong password")
+                submitted = st.form_submit_button("Create Account", width="stretch")
 
-                st.error("Backend connection failed.")
+            if submitted:
+                with st.spinner("Creating account..."):
+                    try:
+                        response = requests.post(
+                            f"{API_URL}/register",
+                            json={"username": username, "email": email, "password": password},
+                            timeout=10
+                        )
+                        if response.status_code == 201:
+                            st.success("Account created! You can now sign in.")
+                        else:
+                            st.error(response.json().get("detail", "Registration failed"))
+                    except requests.exceptions.RequestException:
+                        st.error("Backend connection failed. Please ensure the API server is running.")
+
+        if default_tab == 1:
+            st.caption("Tip: Switch to the **Create Account** tab above to register a new account.")
 
 
 # =========================================================
@@ -402,9 +703,10 @@ def login_page():
 # =========================================================
 
 if not st.session_state.access_token:
-
-    login_page()
-
+    if st.session_state.auth_view == "landing":
+        landing_page()
+    else:
+        login_page()
     st.stop()
 
 
@@ -439,14 +741,19 @@ except requests.exceptions.RequestException:
 # USER SIDEBAR
 # =========================================================
 
+st.sidebar.markdown("""
+<div class="fa-brand" style="margin-bottom: 0.75rem;">
+    <span class="fa-brand-badge">FA</span>
+    <span>FinAnalytics</span>
+</div>
+""", unsafe_allow_html=True)
+
 st.sidebar.success(
-    f"Welcome, {st.session_state.username}"
+    f"Signed in as **{st.session_state.username}**"
 )
 
-if st.sidebar.button("Logout"):
-
+if st.sidebar.button("Logout", icon=":material/logout:", width="stretch"):
     st.session_state.clear()
-
     st.rerun()
 
 
@@ -454,12 +761,18 @@ if st.sidebar.button("Logout"):
 # APPLICATION HEADER
 # =========================================================
 
-st.title("📊 Financial Analytics Platform")
-
-st.caption(
-    "Historical stock market analytics powered by "
-    "FastAPI, PostgreSQL, Pandas and Plotly"
-)
+st.markdown("""
+<div class="fa-navbar">
+    <div class="fa-brand">
+        <span class="fa-brand-badge">FA</span>
+        <span>FinAnalytics Workspace</span>
+        <span class="fa-pill">Live SaaS Dashboard</span>
+    </div>
+    <div style="color: #94a3b8; font-size: 0.85rem;">
+        FastAPI • PostgreSQL • Pandas • Plotly
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
 
 # =========================================================
