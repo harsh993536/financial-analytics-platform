@@ -25,22 +25,22 @@ A cloud-deployed, full-stack financial analytics platform built using Python, Fa
 ## Project Screenshots
 
 ### 1. Landing Page
-![Landing Page](screenshots/home.png)
+![Landing Page](screenshots/home.png.png)
 
 ### 2. User Authentication
-![Login Page](screenshots/login.png)
+![Login Page](screenshots/login.png.png)
 
 ### 3. Market Analytics
-![Market Analytics](screenshots/market-analytics.png)
+![Market Analytics](screenshots/market-analytics.png.png)
 
 ### 4. Portfolio Management
-![Portfolio Management](screenshots/portfolio.png)
+![Portfolio Management](screenshots/portfolio.png.png)
 
 ### 5. Stock Comparison
-![Stock Comparison](screenshots/stock-comparison.png)
+![Stock Comparison](screenshots/stock-comparison.png.png)
 
 ### 6. Portfolio Risk Analytics
-![Risk Analytics](screenshots/risk-analytics.png)
+![Risk Analytics](screenshots/risk-analytics.png.png)
 
 ## Technology Stack
 
